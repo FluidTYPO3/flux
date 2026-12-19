@@ -259,9 +259,10 @@ class WizardItemsManipulator
 
     protected function findParentColumnPosition(int $parentRecordUid): int
     {
-        $parentRecord = (array) $this->recordService->getSingle('tt_content', 'uid,colPos', $parentRecordUid);
-        return $parentRecord['colPos'] >= ColumnNumberUtility::MULTIPLIER
-            ? $this->findParentColumnPosition(ColumnNumberUtility::calculateParentUid($parentRecord['colPos']))
-            : (int) $parentRecord['colPos'];
+        $parentRecord = $this->recordService->getSingle('tt_content', 'uid,colPos', $parentRecordUid);
+        $columnPosition = (int) ($parentRecord['colPos'] ?? 0);
+        return $columnPosition >= ColumnNumberUtility::MULTIPLIER
+            ? $this->findParentColumnPosition(ColumnNumberUtility::calculateParentUid($columnPosition))
+            : $columnPosition;
     }
 }

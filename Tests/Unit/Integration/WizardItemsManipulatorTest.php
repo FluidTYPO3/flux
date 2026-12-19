@@ -286,6 +286,15 @@ class WizardItemsManipulatorTest extends AbstractTestCase
         $this->subject->manipulateWizardItems([], 1, null);
     }
 
+    public function testMissingParentRecordFallsBackToColumnZero(): void
+    {
+        $this->recordService->expects($this->once())->method('getSingle')
+            ->with('tt_content', 'uid,colPos', 42)
+            ->willReturn(null);
+
+        self::assertSame(0, $this->callInaccessibleMethod($this->subject, 'findParentColumnPosition', 42));
+    }
+
     public function testFindParentColumnPositionRecursesToSelfWithVirtualColumnPosition(): void
     {
         $this->recordService->method('getSingle')->willReturnOnConsecutiveCalls(
